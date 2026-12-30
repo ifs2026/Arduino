@@ -1,0 +1,10 @@
+build/
+*.hex
+*.elf
+*.bin
+*.o
+*.d
+*.a
+*.exe
+*.obj
+*.log
