@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700" role="img" aria-labelledby="title desc">
+  <title id="title">Ligacoes do Arduino UNO R3, CD4511 e display de 7 segmentos</title>
+  <desc id="desc">Diagrama conceitual de ligacao do Arduino UNO R3 ao CD4511 e a um display de catodo comum usando resistores nos sete segmentos.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18212f; }
+      .label { font-size: 15px; }
+      .small { font-size: 13px; }
+      .title { font-size: 25px; font-weight: 700; }
+      .sub { font-size: 15px; fill: #526174; }
+      .wire { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1100" height="700" rx="20" fill="#f3f6fb"/>
+  <text x="44" y="52" class="title">Contador Arduino UNO R3 + CD4511</text>
+  <text x="44" y="79" class="sub">Display de catodo comum · 7 resistores individuais · desenho conceitual</text>
+
+  <!-- Arduino -->
+  <rect x="45" y="165" width="260" height="340" rx="18" fill="#168b72" stroke="#0c5d4c" stroke-width="3"/>
+  <text x="175" y="205" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">Arduino UNO R3</text>
+  <rect x="72" y="229" width="206" height="39" rx="8" fill="#e7fff8"/>
+  <text x="90" y="254" class="label" font-weight="700">D2</text>
+  <text x="260" y="254" text-anchor="end" class="small">BCD A (LSB)</text>
+  <rect x="72" y="278" width="206" height="39" rx="8" fill="#e7fff8"/>
+  <text x="90" y="303" class="label" font-weight="700">D3</text>
+  <text x="260" y="303" text-anchor="end" class="small">BCD B</text>
+  <rect x="72" y="327" width="206" height="39" rx="8" fill="#e7fff8"/>
+  <text x="90" y="352" class="label" font-weight="700">D4</text>
+  <text x="260" y="352" text-anchor="end" class="small">BCD C</text>
+  <rect x="72" y="376" width="206" height="39" rx="8" fill="#e7fff8"/>
+  <text x="90" y="401" class="label" font-weight="700">D5</text>
+  <text x="260" y="401" text-anchor="end" class="small">BCD D (MSB)</text>
+  <text x="72" y="453" class="small" fill="#fff">5V e GND compartilham a alimentacao</text>
+  <circle cx="305" cy="248" r="5" fill="#e75151"/>
+  <circle cx="305" cy="297" r="5" fill="#f1a33c"/>
+  <circle cx="305" cy="346" r="5" fill="#478bd5"/>
+  <circle cx="305" cy="395" r="5" fill="#ab70c5"/>
+
+  <!-- BCD signal wires -->
+  <path d="M310 248 H405 V263 H450" class="wire" stroke="#e75151"/>
+  <path d="M310 297 H390 V303 H450" class="wire" stroke="#f1a33c"/>
+  <path d="M310 346 H375 V343 H450" class="wire" stroke="#478bd5"/>
+  <path d="M310 395 H360 V383 H450" class="wire" stroke="#ab70c5"/>
+
+  <!-- CD4511 -->
+  <rect x="450" y="155" width="285" height="380" rx="18" fill="#25364b" stroke="#142235" stroke-width="3"/>
+  <text x="592" y="193" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">CD4511</text>
+  <text x="592" y="217" text-anchor="middle" fill="#d9e7f5" font-size="13">BCD para 7 segmentos</text>
+  <line x1="450" y1="263" x2="482" y2="263" stroke="#e75151" stroke-width="4"/>
+  <text x="490" y="268" fill="#fff" class="label">7  A</text>
+  <line x1="450" y1="303" x2="482" y2="303" stroke="#f1a33c" stroke-width="4"/>
+  <text x="490" y="308" fill="#fff" class="label">1  B</text>
+  <line x1="450" y1="343" x2="482" y2="343" stroke="#478bd5" stroke-width="4"/>
+  <text x="490" y="348" fill="#fff" class="label">2  C</text>
+  <line x1="450" y1="383" x2="482" y2="383" stroke="#ab70c5" stroke-width="4"/>
+  <text x="490" y="388" fill="#fff" class="label">6  D</text>
+  <text x="490" y="431" fill="#fff" class="small">4 BI  →  5V</text>
+  <text x="490" y="455" fill="#fff" class="small">3 LT  →  5V</text>
+  <text x="490" y="479" fill="#fff" class="small">5 LE  →  GND</text>
+  <text x="490" y="503" fill="#fff" class="small">16 VDD → 5V   ·   8 VSS → GND</text>
+
+  <!-- Outputs to individual resistors and display -->
+  <text x="777" y="143" class="small" font-weight="700">Saidas (pino) → resistor → segmento</text>
+  <g class="small">
+    <text x="750" y="200">13 → a</text><text x="750" y="239">12 → b</text>
+    <text x="750" y="278">11 → c</text><text x="750" y="317">10 → d</text>
+    <text x="750" y="356">9 → e</text><text x="750" y="395">15 → f</text>
+    <text x="750" y="434">14 → g</text>
+  </g>
+  <g stroke="#64748b" stroke-width="3" fill="none">
+    <path d="M735 195 H858"/><path d="M735 234 H858"/><path d="M735 273 H858"/>
+    <path d="M735 312 H858"/><path d="M735 351 H858"/><path d="M735 390 H858"/>
+    <path d="M735 429 H858"/>
+  </g>
+  <g fill="#fff" stroke="#d99a29" stroke-width="2">
+    <rect x="858" y="186" width="48" height="18" rx="4"/><rect x="858" y="225" width="48" height="18" rx="4"/>
+    <rect x="858" y="264" width="48" height="18" rx="4"/><rect x="858" y="303" width="48" height="18" rx="4"/>
+    <rect x="858" y="342" width="48" height="18" rx="4"/><rect x="858" y="381" width="48" height="18" rx="4"/>
+    <rect x="858" y="420" width="48" height="18" rx="4"/>
+  </g>
+  <g class="small" text-anchor="middle">
+    <text x="882" y="200">R</text><text x="882" y="239">R</text><text x="882" y="278">R</text>
+    <text x="882" y="317">R</text><text x="882" y="356">R</text><text x="882" y="395">R</text>
+    <text x="882" y="434">R</text>
+  </g>
+  <g stroke="#64748b" stroke-width="3" fill="none">
+    <path d="M906 195 H951"/><path d="M906 234 H951"/><path d="M906 273 H951"/>
+    <path d="M906 312 H951"/><path d="M906 351 H951"/><path d="M906 390 H951"/>
+    <path d="M906 429 H951"/>
+  </g>
+  <rect x="951" y="165" width="110" height="300" rx="14" fill="#fff" stroke="#b8c5d6" stroke-width="2"/>
+  <text x="1006" y="190" text-anchor="middle" class="small" font-weight="700">Display</text>
+  <!-- Seven segment graphic -->
+  <g fill="#ef5b54" stroke="#a72f32" stroke-width="1">
+    <path d="M980 211 L1031 211 L1025 220 L986 220 Z"/>
+    <path d="M1035 216 L1042 222 L1042 265 L1035 270 L1030 265 L1030 222 Z"/>
+    <path d="M1035 276 L1042 281 L1042 324 L1035 330 L1030 324 L1030 281 Z"/>
+    <path d="M980 328 L1031 328 L1025 337 L986 337 Z"/>
+    <path d="M975 276 L982 281 L982 324 L975 330 L970 324 L970 281 Z"/>
+    <path d="M975 216 L982 222 L982 265 L975 270 L970 265 L970 222 Z"/>
+    <path d="M980 269 L1031 269 L1025 278 L986 278 Z"/>
+  </g>
+  <text x="1006" y="365" text-anchor="middle" class="small">catodo comum</text>
+  <path d="M1006 375 V404 H1043" fill="none" stroke="#344054" stroke-width="3"/>
+  <text x="1038" y="425" text-anchor="end" class="small" font-weight="700">GND</text>
+
+  <!-- Shared supply and common ground reminder -->
+  <rect x="45" y="570" width="1016" height="80" rx="14" fill="#e5edf7"/>
+  <text x="70" y="601" class="label" font-weight="700">Importante</text>
+  <text x="70" y="627" class="small">Use 1 resistor de 220–470 Ω em cada segmento. Una o GND do Arduino, pino 8 do CD4511 e catodos comuns do display.</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="title desc">
+  <title id="title">Ciclo do contador decimal</title>
+  <desc id="desc">Sequencia dos digitos de zero a nove; apos um segundo o contador avanca e retorna de nove para zero.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18212f; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .digit { font-size: 30px; font-weight: 700; }
+      .note { font-size: 15px; fill: #526174; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#4a78b8"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="340" rx="20" fill="#f3f6fb"/>
+  <text x="50" y="55" class="heading">Ciclo de contagem</text>
+  <text x="50" y="82" class="note">O UNO envia cada digito em BCD; o CD4511 decodifica e acende os segmentos.</text>
+  <g>
+    <g fill="#fff" stroke="#aac1df" stroke-width="2">
+      <rect x="48" y="135" width="74" height="74" rx="14"/><rect x="145" y="135" width="74" height="74" rx="14"/>
+      <rect x="242" y="135" width="74" height="74" rx="14"/><rect x="339" y="135" width="74" height="74" rx="14"/>
+      <rect x="436" y="135" width="74" height="74" rx="14"/><rect x="533" y="135" width="74" height="74" rx="14"/>
+      <rect x="630" y="135" width="74" height="74" rx="14"/><rect x="727" y="135" width="74" height="74" rx="14"/>
+      <rect x="824" y="135" width="74" height="74" rx="14"/><rect x="921" y="135" width="55" height="74" rx="14"/>
+    </g>
+    <g class="digit" text-anchor="middle">
+      <text x="85" y="183">0</text><text x="182" y="183">1</text><text x="279" y="183">2</text>
+      <text x="376" y="183">3</text><text x="473" y="183">4</text><text x="570" y="183">5</text>
+      <text x="667" y="183">6</text><text x="764" y="183">7</text><text x="861" y="183">8</text>
+      <text x="948" y="183">9</text>
+    </g>
+    <g stroke="#4a78b8" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M123 172 H137"/><path d="M220 172 H234"/><path d="M317 172 H331"/>
+      <path d="M414 172 H428"/><path d="M511 172 H525"/><path d="M608 172 H622"/>
+      <path d="M705 172 H719"/><path d="M802 172 H816"/><path d="M899 172 H913"/>
+    </g>
+  </g>
+  <path d="M948 222 C948 282 85 282 85 222" fill="none" stroke="#e28c37" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#arrow)"/>
+  <rect x="392" y="258" width="216" height="42" rx="21" fill="#fff0df" stroke="#e8b477"/>
+  <text x="500" y="285" text-anchor="middle" class="note" font-weight="700">apos 9, volta para 0</text>
+</svg>
